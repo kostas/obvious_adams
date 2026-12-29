@@ -2,6 +2,8 @@
 
 % Typography packages
 \usepackage{microtype}
+% The title-only Goudy revival uses microtype's supported basic TU table.
+\DeclareMicrotypeAlias{QTOldGoudy}{TU-basic}
 \usepackage{fontspec}
 \usepackage{lettrine}
 \usepackage{hyperref}
@@ -11,7 +13,8 @@
   Numbers=OldStyle,
   Ligatures=TeX
 ]
-\newfontfamily\titlefont{Optima}[
+
+\newfontfamily\titlefont{QTOldGoudy}[
   Ligatures=TeX,
 ]
 
@@ -19,13 +22,13 @@
 % For PDF: uses negative kern to connect two em-dashes
 \newcommand{\doublemdash}{---\kern-1pt---}
 
-% Page layout - 6" × 9" trade paperback
+% Page layout - 6" × 9" screen-friendly single-sided book
 \setstocksize{9in}{6in}
 \settrimmedsize{9in}{6in}{*}
 \setlength{\trimtop}{0pt}
 \setlength{\trimedge}{0pt}
-\settypeblocksize{7in}{3.8in}{*}
-\setulmargins{0.75in}{*}{*}
+\settypeblocksize{6.5in}{3.8in}{*}
+\setulmargins{1in}{*}{*}
 \setlrmargins{*}{*}{1}
 \setmarginnotes{10pt}{40pt}{\onelineskip}
 \setheadfoot{\onelineskip}{2\onelineskip}
@@ -33,27 +36,20 @@
 \checkandfixthelayout
 
 % Typography refinements
-\clubpenalty=10000     % Prevent orphans (single line at bottom)
-\widowpenalty=10000    % Prevent widows (single line at top)
-\raggedbottom          % Allow variable page heights rather than stretching
-\tolerance=1000        % Allow slightly looser spacing to avoid overfull boxes
-\emergencystretch=3em  % Allow extra stretch in emergencies
-\hyphenpenalty=500     % Make hyphenation less attractive
-\exhyphenpenalty=100   % But allow it when needed
+\clubpenalty=400        % Discourage orphans without breaking bottom alignment
+\widowpenalty=400       % Discourage widows without breaking bottom alignment
+\flushbottom            % Align page bottoms consistently
+\frenchspacing          % Uniform inter-sentence spacing (modern book style)
+\tolerance=300          % Keep interword spacing tight and even
+\emergencystretch=1.5em % Modest emergency stretch when needed
+\hyphenpenalty=100      % Allow natural hyphenation for even typographic color
+\exhyphenpenalty=50     % Allow breaks after explicit hyphens
 
 % Page style - page numbers at bottom center
 \pagestyle{plain}
 
-% Title formatting
-\pretitle{\begin{center}\titlefont\HUGE\bfseries}
-\posttitle{\par\end{center}\vskip 0.5em}
-\preauthor{\begin{center}\titlefont\Large}
-\postauthor{\end{center}}
-\predate{\begin{center}\titlefont\large}
-\postdate{\par\end{center}}
-
 % Metadata
-\title{Obvious Adams\\[0.25em]{\LARGE The Story of a Successful\\Business Man}}
+\title{Obvious Adams: The Story of a Successful Business Man}
 \author{Robert R.~Updegraff}
 \date{1916}
 
@@ -61,10 +57,23 @@
 
 \frontmatter
 
-\maketitle
 \thispagestyle{empty}
+\begin{center}
+\vspace*{0.18\textheight}
+{\titlefont\HUGE\bfseries Obvious Adams\par}
+\vspace{0.9\baselineskip}
+{\titlefont\LARGE\setlength{\baselineskip}{1.2\baselineskip}%
+The Story of a Successful\\
+Business Man\par}
+\vspace{2.5\baselineskip}
+{\titlefont\Large Robert R.~Updegraff\par}
+\vfill
+{\titlefont\large 1916\par}
+\vspace*{0.08\textheight}
+\end{center}
 
 \clearpage
+\thispagestyle{empty}
 
 \vspace*{\fill}
 \begin{center}
@@ -83,7 +92,14 @@ Originally published September 1916 in the United States.
 
 \mainmatter
 
-\lettrine[lines=3, lhang=0.1, loversize=0.1]{A}{lone} a man sat at a table by a
+\vspace*{1.25\baselineskip}
+\begin{center}
+{\titlefont\LARGE Obvious Adams}\\[0.5\baselineskip]
+\rule{0.42\textwidth}{0.4pt}
+\end{center}
+\vspace{1.25\baselineskip}
+
+\lettrine[lines=3, lhang=0.1, loversize=0.05, findent=-0.4em, nindent=0.6em, slope=0.3em]{A}{lone} a man sat at a table by a
 window in the Dickens Room of the Tip Top Inn, Chicago. He had finished his
 dinner and was apparently waiting for his black coffee to be served.
 
@@ -119,6 +135,8 @@ of his work would have been meaningless, but it seemed to please Adams, for he
 nodded his head earnestly to himself and put the menu into his pocket as the
 obsequious waiter came to help him into his overcoat.
 
+\pfbreak
+
 Half an hour later a telephone bell jingled in the library of a sumptuous home
 in an Iowa city. It rang a second time before the man lounging in the big
 mahogany chair in front of the fireplace arose and picked up the receiver.
@@ -143,6 +161,8 @@ It's the most natural thing in the world to do, but we had to bring a man clear
 from New York to show us. That Adams is a wonder, anyway!'' And having
 addressed these remarks to the andirons, he pulled out a fourth cigar, which he
 smoked.
+
+\pfbreak
 
 But that is another story. We are beginning back end to. To know Obvious Adams,
 and to understand the secret of his success, we must begin at the front end of
@@ -294,16 +314,18 @@ for pictures illustrating the six operations necessary in canning the peaches,
 each with a little heading and a brief description of the process:
 
 \par\addvspace{0.5\baselineskip}
+\noindent\begin{minipage}{\textwidth}
 \begin{center}
-    \textsc{California Sun-Ripened Peaches}\\
-    [1ex] Picked ripe from the trees.\\
+    \textsc{California Sun-Ripened Peaches}\\[1ex]
+    Picked ripe from the trees.\\
     Sorted by girls in clean white uniforms.\\
     Peeled and packed into the cans by sanitary machines.\\
     Cooked by clean live steam.\\
     Sealed air-tight.\\
     Sent to your grocer for you at 30 cents the can.
 \end{center}
-\addvspace{0.5\baselineskip}
+\end{minipage}
+\par\addvspace{0.5\baselineskip}
 
 The copy chief read the ad through and then he read it through again. When
 Adams got back to his desk the copy chief---Howland by name---was gone. So was
@@ -407,7 +429,7 @@ At three o'clock Adams was summoned to the president's office.
 ``Mr.\ Adams,'' said Mr.\ Oswald, as he sat down, ``the Golden Brown Cake
 Company is back with us, and with us strong. They say the plan looks good to
 them. So we are off for another campaign. Now I want you to take this material
-up to Mr.\ `Howland and go over it with him. I have told him about it, and he is
+up to Mr.\ Howland and go over it with him. I have told him about it, and he is
 just as pleased as I to think you have done it. I have told him to go over the
 copy with you. It is good copy, very good, but it is rough in spots, as you
 doubtless realize, and Mr.\ Howland can help you polish it up. Don't let this
@@ -440,6 +462,8 @@ flavor of the old New England kitchen on baking-day, and it told of the clean,
 sunny bakery where Golden Brown Cakes were baked. In fact, it told it all so
 simply that it is entirely probable that it would have been turned down flat
 had not the previous campaign failed.
+
+\pfbreak
 
 Several months later there was a very important conference in the front office
 of the Oswald Advertising Agency. The officers of the Monarch Hat Company---it
@@ -660,9 +684,9 @@ the comfortable living-room in front of the fireplace puffing contentedly on a
 good cigar and soliloquizing.
 
 It was in response to my question: ``How did you come to acquire the name
-`Obvious'?'' that he told me some of the incidents I have just related.
+`Obvious'?\kern0.08em'' that he told me some of the incidents I have just related.
 
-``I wasn't born `Obvious,''' he chuckled. ``I had `Obvious' thrust upon me in
+``I wasn't born `Obvious,'\kern0.08em'' he chuckled. ``I had `Obvious' thrust upon me in
 the old days by Mr.\ Oswald. I never stopped to think in those days whether a
 thing was obvious or not. I just did what occurred to me naturally after I had
 thought things over. There is no credit coming to me. I couldn't help it.''
@@ -674,7 +698,7 @@ thing to be done. And yet you fool them repeatedly.''
 
 Adams smiled. ``Well,'' he said, ``since I had that name wished upon me I have
 given considerable thought to that very question, and I have decided that
-picking out the obvious thing presupposes analysis, and analysis presuppose
+picking out the obvious thing presupposes analysis, and analysis presupposes
 thinking, and I guess Professor Zueblin is right when he says that thinking is
 the hardest work many people ever have to do, and they don't like to do any
 more of it than they can help. They look for a royal road through some short
